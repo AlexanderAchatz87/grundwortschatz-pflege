@@ -121,6 +121,14 @@ export function Start({ gehe }: { gehe: (r: Route) => void }) {
           </div>
           <button className="knopf primaer" onClick={() => gehe({ seite: 'woerter' })}>Wörter öffnen</button>
         </div>
+        <div className="werkzeug-band dolmetsch-band">
+          <div>
+            <p className="ueberzeile hell">Im Dienst</p>
+            <h2>Dolmetscher</h2>
+            <p>Satzbuch mit festen Sätzen – und frei sprechen mit Übersetzung.</p>
+          </div>
+          <button className="knopf primaer" onClick={() => gehe({ seite: 'dolmetscher' })}>Dolmetscher öffnen</button>
+        </div>
         <div className="werkzeug-band notfall-band">
           <div>
             <p className="ueberzeile hell">Zum Ausdrucken</p>

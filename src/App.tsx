@@ -7,6 +7,7 @@ import { Start } from './components/Start';
 import { KapitelAnsicht } from './components/KapitelAnsicht';
 import { Wortschatz } from './components/Wortschatz';
 import { Notfall } from './components/Notfall';
+import { Dolmetscher } from './components/Dolmetscher';
 import { Bestaetigung } from './components/Bestaetigung';
 
 export function App() {
@@ -28,6 +29,7 @@ export function App() {
           <button className={route.seite === 'woerter' ? 'aktiv' : ''} onClick={() => gehe({ seite: 'woerter' })}>
             Wörter{faellig > 0 && <span className="zaehler">{faellig}</span>}
           </button>
+          <button className={route.seite === 'dolmetscher' ? 'aktiv' : ''} onClick={() => gehe({ seite: 'dolmetscher' })}>Dolmetscher</button>
           <button className={'notfall-navi' + (route.seite === 'notfall' ? ' aktiv' : '')} onClick={() => gehe({ seite: 'notfall' })}>Notfall</button>
           <button className={route.seite === 'bestaetigung' ? 'aktiv' : ''} onClick={() => gehe({ seite: 'bestaetigung' })}>Bestätigung</button>
         </nav>
@@ -46,6 +48,7 @@ export function App() {
         {route.seite === 'start' && <Start gehe={gehe} />}
         {route.seite === 'kapitel' && (kapitel ? <KapitelAnsicht key={kapitel.nummer} k={kapitel} zurueck={start} /> : <Start gehe={gehe} />)}
         {route.seite === 'woerter' && <Wortschatz />}
+        {route.seite === 'dolmetscher' && <Dolmetscher />}
         {route.seite === 'notfall' && <Notfall />}
         {route.seite === 'bestaetigung' && <Bestaetigung zumKurs={start} />}
       </main>

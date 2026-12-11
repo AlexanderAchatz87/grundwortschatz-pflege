@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { kannVorlesen, vorlesen, stoppen } from '../lib/vorlesen';
+import { kannVorlesen, vorlesen, stoppen, type VorleseSprache } from '../lib/vorlesen';
 import { useFortschritt } from '../lib/fortschritt';
 
 interface Props {
@@ -9,14 +9,16 @@ interface Props {
   /** Beim Erscheinen einmal vorlesen. */
   automatisch?: boolean;
   titel?: string;
+  /** Sprache der Stimme (Standard: Deutsch). */
+  sprache?: VorleseSprache;
 }
 
 /** Lautsprecher-Knopf: liest den Text vor; zweiter Knopf (Schnecke) liest langsam. */
-export function Vorlesen({ text, gross, automatisch, titel = 'Vorlesen' }: Props) {
+export function Vorlesen({ text, gross, automatisch, titel = 'Vorlesen', sprache = 'de' }: Props) {
   const { stand } = useFortschritt();
   const [laeuft, setLaeuft] = useState(false);
   const ok = kannVorlesen();
-  const los = (langsam: boolean) => { setLaeuft(true); vorlesen(text, langsam, () => setLaeuft(false)); };
+  const los = (langsam: boolean) => { setLaeuft(true); vorlesen(text, langsam, () => setLaeuft(false), sprache); };
 
   useEffect(() => {
     if (automatisch && ok) { const t = setTimeout(() => los(stand.langsam), 250); return () => { clearTimeout(t); stoppen(); }; }

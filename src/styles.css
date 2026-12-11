@@ -538,3 +538,61 @@ img { max-width: 100%; }
   .karten.vier { grid-template-columns: 1fr; }
   .navi button { padding: .35rem .45rem; font-size: .82rem; }
 }
+
+/* ---------- Dolmetscher ---------- */
+.werkzeug-reihe { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.werkzeug-reihe .werkzeug-band { flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.dolmetsch-band { background: #2d5a3d !important; }
+.such-zeile { display: flex; gap: .5rem; align-items: center; margin-bottom: .6rem; }
+.such-zeile .suche { margin: 0; flex: 1; }
+.sprach-klein { font: inherit; font-size: .85rem; padding: .5rem; border-radius: 10px; border: 1.5px solid var(--linie); background: #fff; }
+.mikro { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--nacht); color: #fff; font-size: 1.35rem; display: grid; place-items: center; box-shadow: var(--schatten); }
+.mikro:hover { background: var(--nacht-2); }
+.mikro.laeuft { background: var(--schlecht); animation: puls 1s ease-in-out infinite; font-size: 1.1rem; }
+.mikro-fehler { flex-basis: 100%; margin: .2rem 0 0; }
+.satzbuch { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.satzbuch-satz { padding: .9rem 1.1rem; border-radius: var(--radius); background: var(--flaeche); border: 1px solid var(--linie); }
+.satzbuch-satz.wichtig { border-left: 5px solid var(--schlecht); }
+.satzbuch-satz p { margin: .15rem 0; }
+.satz-rolle { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--rost); }
+.satz-ue { display: flex; gap: .5rem; align-items: baseline; color: var(--tinte-2); }
+.satz-de { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.satz-de.klein { font-size: 1.05rem; }
+.satz-dialekt { font-style: italic; font-size: 1.15rem; }
+.satz-knoepfe { margin-top: .4rem; }
+.warnung { color: var(--schlecht); font-weight: 700; font-size: .92rem; }
+.motor { border-radius: var(--radius); padding: .8rem 1.1rem; margin-bottom: 1rem; font-size: .95rem; }
+.motor.ok { background: var(--gut-hell); border-left: 5px solid var(--gut); }
+.motor.aus { background: var(--gelb-hell); border-left: 5px solid var(--gelb); }
+.dolmetsch-gitter { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-bottom: .6rem; }
+.dolmetsch-seite { border-radius: 14px; padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-top: 5px solid var(--glut); }
+.dolmetsch-seite.patient { border-top-color: var(--nacht); }
+.dolmetsch-kopf { display: flex; flex-direction: column; margin-bottom: .6rem; }
+.dolmetsch-kopf span { font-size: .85rem; color: var(--tinte-2); }
+.dolmetsch-eingabe { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start; }
+.dolmetsch-eingabe .eingabe { max-width: none; resize: vertical; min-height: 52px; }
+.dolmetsch-eingabe .knopf { grid-column: 1 / -1; }
+.dolmetsch-eingabe .mikro-fehler { grid-column: 1 / -1; }
+.verlauf { display: grid; gap: .6rem; margin-top: 1.2rem; }
+.blase { max-width: 88%; padding: .8rem 1rem; border-radius: 16px; background: var(--flaeche); border: 1px solid var(--linie); }
+.blase.ich { justify-self: end; border-bottom-right-radius: 4px; background: var(--glut-hell); border-color: #f2c7b8; }
+.blase.patient { justify-self: start; border-bottom-left-radius: 4px; }
+.blase p { margin: .15rem 0; }
+.blase-wer { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--tinte-2); }
+.blase-original { color: var(--tinte-2); }
+.blase-uebersetzung { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.blase-rueck { font-size: .85rem; color: var(--tinte-2); font-style: italic; }
+.ohne-motor ul { margin: .2rem 0 .6rem; padding-left: 1.1rem; }
+.chip-knopf.extern { display: inline-block; text-decoration: none; color: var(--tinte); margin-top: .3rem; }
+.zeigen { position: fixed; inset: 0; z-index: 100; background: var(--nacht); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem; text-align: center; gap: 1rem; }
+.zeigen-text { font-family: var(--serif); font-size: clamp(2.2rem, 7vw, 4.4rem); font-weight: 600; line-height: 1.2; max-width: 18em; margin: 0; }
+.zeigen-unter { color: var(--auf-dunkel-2); font-size: 1.2rem; }
+.zeigen .knopf.hoeren { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); }
+.zeigen-zu { border-color: var(--auf-dunkel-2); color: #fff; }
+@media (max-width: 760px) {
+  .dolmetsch-gitter { grid-template-columns: 1fr; }
+  .blase { max-width: 100%; }
+  .navi { flex-wrap: wrap; justify-content: flex-start; }
+}
+.hinweis-klapp summary { cursor: pointer; }
+.hinweis-klapp p { margin: .6rem 0 0; }

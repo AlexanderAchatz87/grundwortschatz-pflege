@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 
-/** Hash-Routen, damit Direktlinks auch auf GitHub Pages funktionieren: #/kapitel/1, #/woerter, #/notfall, #/bestaetigung */
+/** Hash-Routen, damit Direktlinks auch auf GitHub Pages funktionieren: #/kapitel/1, #/woerter, #/dolmetscher, #/notfall, #/bestaetigung */
 export type Route =
   | { seite: 'start' } | { seite: 'kapitel'; nummer: number }
-  | { seite: 'woerter' } | { seite: 'notfall' } | { seite: 'bestaetigung' };
+  | { seite: 'woerter' } | { seite: 'dolmetscher' } | { seite: 'notfall' } | { seite: 'bestaetigung' };
 
 export function lesen(hash = location.hash): Route {
   const teile = hash.replace(/^#\/?/, '').split('/');
   if (teile[0] === 'kapitel' && Number(teile[1]) > 0) return { seite: 'kapitel', nummer: Number(teile[1]) };
-  if (teile[0] === 'woerter' || teile[0] === 'notfall' || teile[0] === 'bestaetigung') return { seite: teile[0] };
+  if (teile[0] === 'woerter' || teile[0] === 'dolmetscher' || teile[0] === 'notfall' || teile[0] === 'bestaetigung') return { seite: teile[0] };
   return { seite: 'start' };
 }
 

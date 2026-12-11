@@ -5,6 +5,7 @@ import type { Aufgabe, Sprache } from '../src/types';
 import { ergebnisLesen, rollenPrompt } from '../src/lib/rollenspiel';
 import { wortAufgaben } from '../src/lib/generatoren';
 import { SPRACH_IDS } from '../src/lib/sprache';
+import { SATZBUCH, alleSaetze } from '../src/content/satzbuch';
 
 const fehler: string[] = [];
 const melde = (s: string) => fehler.push(s);
@@ -85,6 +86,14 @@ for (const info of KAPITEL) {
   }
   console.log(`✓ ${wo}: ${k.woerter.length} Wörter, ${k.abschnitte.length} Abschnitte, ${k.formulierungen.length} Sätze, ${k.uebungen.length} Übungen, ${k.entscheidungen.length} Entscheidungen, ${k.rollenspiele.length} Rollenspiele`);
 }
+
+const sb = alleSaetze();
+if (new Set(sb.map((s) => s.id)).size !== sb.length) melde('Satzbuch: doppelte IDs');
+for (const s of sb) {
+  for (const l of SPRACH_IDS) if (!s.ue[l]?.trim()) melde(`Satzbuch/${s.id}: Übersetzung ${l} fehlt`);
+  if (s.kategorie.richtung === 'patient' && !s.dialekt) melde(`Satzbuch/${s.id}: Dialekt fehlt`);
+}
+console.log(`✓ Satzbuch: ${SATZBUCH.length} Bereiche, ${sb.length} Sätze`);
 
 const e = ergebnisLesen('blabla\nERGEBNIS: Verstaendlich=3; Hoeflich=2; Nachfragen=4; Einfuehlsam=1');
 if (!e || e.join() !== '3,2,4,1') melde('ERGEBNIS-Zeile wird nicht richtig gelesen');
